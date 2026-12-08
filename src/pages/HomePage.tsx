@@ -3,9 +3,10 @@ import { pageMeta } from '../seo/site'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { HomeSection } from '../sections/HomeSection'
+import { WhyMeSection } from '../sections/WhyMeSection'
 import { ProjectCard } from '../sections/ProjectsSection'
 import { PostCard } from '../components/PostCard'
-import { projects } from '../data/projects'
+import { FEATURED_PROJECTS, projects } from '../data/projects'
 import { posts } from '../lib/blog'
 
 function StripHeader({ eyebrow, title, to, cta }: { eyebrow: string; title: string; to: string; cta: string }) {
@@ -25,16 +26,19 @@ function StripHeader({ eyebrow, title, to, cta }: { eyebrow: string; title: stri
 
 export function HomePage() {
   useSeo(pageMeta('home'))
-  const featured = projects.slice(0, 3)
+  const featured = FEATURED_PROJECTS.map((name) => projects.find((p) => p.name === name)).filter(
+    (p): p is (typeof projects)[number] => Boolean(p),
+  )
   const latest = posts.slice(0, 3)
 
   return (
     <>
       <HomeSection />
+      <WhyMeSection />
 
-      <section className="px-4 pt-12 sm:px-6 md:px-16">
+      <section className="px-4 pt-24 sm:px-6 md:px-16">
         <div className="mx-auto w-full max-w-5xl">
-          <StripHeader eyebrow="Featured Work" title="Selected projects" to="/projects" cta="All projects" />
+          <StripHeader eyebrow="Featured Work" title="Three projects, three different layers" to="/projects" cta="All projects" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((project) => (
               <ProjectCard key={project.name} project={project} index={projects.indexOf(project)} />

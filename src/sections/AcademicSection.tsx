@@ -32,11 +32,11 @@ export function AcademicSection() {
           >
             <p className="eyebrow">Academic Journey</p>
             <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Growth through continuous learning
+              Where the foundations came from
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              A blend of academic depth and hands-on engineering experiences, shaped by institutions
-              that champion innovation and practical excellence.
+              A diploma at IJSE, where I won my first award with a team, then a software
+              engineering degree at Wrexham, alongside real project work the whole way.
             </p>
           </motion.div>
 

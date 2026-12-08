@@ -3,6 +3,7 @@ import nodemailer from 'nodemailer'
 
 const RECIPIENT_EMAIL = 'mihisaralokuhewage@gmail.com'
 const MAX_FIELD_LENGTH = 5000
+const INQUIRY_LABELS: Record<string, string> = { role: 'Role', project: 'Project', other: 'Message' }
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0
@@ -18,11 +19,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { name, email, message } = (req.body ?? {}) as {
+  const { name, email, message, type } = (req.body ?? {}) as {
     name?: unknown
     email?: unknown
     message?: unknown
+    type?: unknown
   }
+
+  const inquiry = typeof type === 'string' && Object.prototype.hasOwnProperty.call(INQUIRY_LABELS, type) ? INQUIRY_LABELS[type] : 'Message'
 
   if (!isNonEmptyString(name) || !isNonEmptyString(email) || !isNonEmptyString(message)) {
     return res.status(400).json({ error: 'Name, email, and message are required.' })
@@ -57,9 +61,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       from: `"Portfolio Contact Form" <${gmailUser}>`,
       to: RECIPIENT_EMAIL,
       replyTo: email,
-      subject: `New portfolio message from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      subject: `[${inquiry}] New portfolio message from ${name}`,
+      text: `Type: ${inquiry}\nName: ${name}\nEmail: ${email}\n\n${message}`,
       html: `
+        <p><strong>Type:</strong> ${inquiry}</p>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Message:</strong></p>

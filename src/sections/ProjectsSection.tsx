@@ -2,14 +2,14 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PROJECT_CATEGORIES, projects, type Project } from '../data/projects'
+import { PROJECT_CATEGORIES, inCategory, projects, type Project } from '../data/projects'
 
 type Filter = (typeof PROJECT_CATEGORIES)[number]
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<Filter>('All')
   const visible = useMemo(
-    () => (filter === 'All' ? projects : projects.filter((project) => project.category === filter)),
+    () => (filter === 'All' ? projects : projects.filter((project) => inCategory(project, filter))),
     [filter],
   )
 
@@ -63,7 +63,7 @@ export function ProjectsSection() {
 
         <div className="flex justify-center pt-4">
           <Link to="/contact" className="btn-outline group gap-2">
-            Start a project together
+            Hiring, or building something? Let’s talk
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
           </Link>
         </div>
@@ -99,7 +99,14 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </p>
       )}
 
+      {project.proves && (
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-indigo-accent">
+          Proves · {project.proves}
+        </p>
+      )}
+
       <p className="mb-4 mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+
 
       {project.article && (
         <Link

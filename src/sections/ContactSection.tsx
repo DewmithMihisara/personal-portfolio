@@ -4,8 +4,17 @@ import { useState, type FormEvent } from 'react'
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
 
+const INQUIRY_TYPES = [
+  { value: 'role', label: 'A role', placeholder: 'The role, the team, and where you found me…' },
+  { value: 'project', label: 'A project', placeholder: 'What you want built, rough timeline and budget…' },
+  { value: 'other', label: 'Something else', placeholder: 'Say hello, ask a question…' },
+] as const
+
+type InquiryType = (typeof INQUIRY_TYPES)[number]['value']
+
 export function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [inquiry, setInquiry] = useState<InquiryType>('role')
   const [status, setStatus] = useState<SubmitStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -24,7 +33,7 @@ export function ContactSection() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, type: inquiry }),
       })
 
       const data = await response.json().catch(() => ({}))
@@ -52,14 +61,22 @@ export function ContactSection() {
           transition={{ duration: 0.6 }}
         >
           <div>
-            <p className="eyebrow">Get In Touch</p>
+            <p className="eyebrow">Get in touch</p>
             <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Let’s connect
+              Two ways I can help
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Whether it’s architecting resilient backend systems, launching full-stack products,
-              or scaling cloud services — I’m excited to collaborate on the next challenge.
-            </p>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
+              <p>
+                <span className="font-medium text-foreground">Hiring?</span> You get one engineer
+                who can work on the extension, the API, the database and the cloud, and who
+                learns whatever the stack needs.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Building something?</span> I take
+                an idea to a working product with real users and payments, and I tell you
+                honestly what to leave out of version one.
+              </p>
+            </div>
           </div>
 
           <div className="space-y-1 border-t border-border pt-4">
@@ -111,6 +128,30 @@ export function ContactSection() {
           transition={{ duration: 0.6 }}
         >
           <form className="space-y-5" onSubmit={handleSubmit}>
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium text-muted-foreground">I’m getting in touch about</legend>
+              <div className="flex flex-wrap gap-2">
+                {INQUIRY_TYPES.map((option) => {
+                  const active = option.value === inquiry
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setInquiry(option.value)}
+                      className={[
+                        'rounded-md border px-3 py-1.5 font-mono text-xs transition-colors',
+                        active
+                          ? 'border-indigo-line bg-indigo-soft text-indigo-accent'
+                          : 'border-border text-muted-foreground hover:text-foreground',
+                      ].join(' ')}
+                    >
+                      {option.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
             <div className="space-y-2">
               <label htmlFor="contact-name" className="text-sm font-medium text-muted-foreground">
                 Name
@@ -145,7 +186,7 @@ export function ContactSection() {
               </label>
               <textarea
                 id="contact-message"
-                placeholder="Tell me about your idea..."
+                placeholder={INQUIRY_TYPES.find((option) => option.value === inquiry)?.placeholder}
                 rows={4}
                 required
                 value={formData.message}

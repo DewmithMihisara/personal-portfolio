@@ -1,21 +1,21 @@
 # Dewmith Mihisara
 
-Software Engineer · Colombo, Sri Lanka
+Full-Stack & Cloud Engineer · Colombo, Sri Lanka
 
 This is the source for my personal portfolio and blog at [dewmithmihisara.vercel.app](https://dewmithmihisara.vercel.app/).
 
 ## About Me
 
-I'm an enthusiastic and detail-oriented software engineer who builds reliable backends, full-stack products and scalable cloud solutions. I bridge robust backend engineering with collaborative product delivery: designing performant APIs, optimizing service reliability, and deploying solutions that scale confidently in the cloud.
+**I build the whole thing, and keep it running.**
 
-I'm passionate about writing clean, efficient code and thrive in agile, collaborative environments where technical delivery is closely aligned with business outcomes.
+Browser extensions, APIs, databases, cloud and payments: I take products from the first commit to real users, and I build developer tools with opinions. I'm a generalist on purpose. I pick whatever the problem needs, then learn it properly.
 
-## What I Do
+## Why Me
 
-- **Backend Engineering**: Designing resilient services and APIs with event-driven patterns that scale gracefully.
-- **Solution Architecture**: Translating complex domain logic into modular, cloud-ready architectures that remain easy to evolve.
-- **Cloud & Automation**: Automating CI/CD workflows and infrastructure to deliver features faster without sacrificing reliability.
-- **Team Collaboration**: Mentoring teams, facilitating agile rituals, and aligning technical delivery with business outcomes.
+- **I don't hand off halfway.** ResumeLog runs from a Chrome extension, through the API and database, to the cloud and real payments. I built every layer.
+- **I learn whatever the problem needs.** NestJS, Spring Boot, React, Flutter, Rust, a Chrome extension. I pick the right stack for the job, then learn it properly.
+- **I build tools people remember.** womm puts "works on my machine" bugs on trial, bin2 makes files that never die, and DotSpy went from a spy to an honest tool.
+- **I leave teams better than I found them.** I've mentored interns through their first real tasks, and the managers I've worked with [say so in their own words](https://dewmithmihisara.vercel.app/about#testimonials).
 
 ## Featured Work
 
@@ -23,10 +23,11 @@ I'm passionate about writing clean, efficient code and thrive in agile, collabor
 - **[womm](https://github.com/DewmithMihisara/womm)**: A courtroom for "works on my machine" bugs. It compares two machine setups, checks the project's requirements against 94 known-issue rules, and gives each difference a verdict: guilty, suspicious or acquitted.
 - **[bin2](https://github.com/DewmithMihisara/bin2)**: Files that never die. It seals any file together with its own viewer as a self-contained HTML page, so the file opens anywhere, offline, even without bin2 installed.
 - **[DotSpy](https://github.com/DewmithMihisara/dot-spy)**: An email open tracker built on the classic 1×1 pixel, rewritten from a proof-of-concept "spy" tool into an honest one that only answers "was this email opened?"
-- **Marketplace**: A multi-vendor marketplace platform enabling seamless product discovery, secure payments, and automated vendor onboarding.
-- **ProveIt**: A digital evidence management system with secure file ingestion, validation workflows, and real-time audit trails.
-- **Swarnavahini Election 2025**: A high-traffic election coverage experience with live results, analytics dashboards, and resilient cloud infrastructure.
-- **PetMedi.lk**: A telehealth platform connecting pet owners with vets, featuring appointment scheduling, video consults, and prescriptions.
+- **Marketplace**: A multi-vendor marketplace: vendors onboard themselves, buyers browse and pay securely, and product media lives on S3.
+- **ProveIt**: Evidence management: files are ingested, validated and stored, with an audit trail of who touched what, and when.
+- **Swarnavahini Election 2025**: Election coverage platform with live results, analytics dashboards and cloud infrastructure on GCP.
+- **News First · Parliament Election 2024**: Backend APIs for real-time election data, with load testing and GCP monitoring.
+- **PetMedi.lk**: Telehealth for pets: owners book a vet, consult over video and leave with a prescription, all in one place.
 - **Pilisaru**: A waste management system for collection, processing and recycling operations, built by Team Zyko. Winner of the **Best Teamwork Trophy at Innovesta 2023** (IJSE).
 
 ## Writing
@@ -49,7 +50,7 @@ I'm passionate about writing clean, efficient code and thrive in agile, collabor
 - GitHub: [github.com/DewmithMihisara](https://github.com/DewmithMihisara)
 - Website: [dewmithmihisara.vercel.app](https://dewmithmihisara.vercel.app/)
 
-Whether it's architecting resilient backend systems, launching full-stack products, or scaling cloud services, I'm always excited to collaborate on the next challenge.
+Open to full-time roles and select freelance projects. Hiring, or building something? [Get in touch](https://dewmithmihisara.vercel.app/contact).
 
 ---
 
@@ -59,7 +60,7 @@ A multi-page React site with a white, ink-and-watercolor look: IBM Plex type, ha
 
 | Page | Route |
 | --- | --- |
-| Home: intro, portrait, featured projects, latest posts | `/` |
+| Home: intro, why me, featured projects, latest posts | `/` |
 | Projects, with category filters | `/projects` |
 | About, education and testimonials | `/about` |
 | Blog list and posts | `/blog`, `/blog/:slug` |
@@ -123,7 +124,7 @@ Put the cover image in `public/illustrations/`, ideally with a `.webp` copy next
 
 ### Adding a project
 
-Add an entry to [`src/data/projects.ts`](src/data/projects.ts). Optional fields add a date range (`period`), an award badge (`award`), a repository link (`link`) and a "Read the story" link to a blog post (`article`).
+Add an entry to [`src/data/projects.ts`](src/data/projects.ts). Optional fields add a date range (`period`), an award badge (`award`), a repository link (`link`), a "Read the story" link to a blog post (`article`), extra filter categories (`also`) and a "Proves" line saying what the project is evidence for (`proves`). The home page shows the projects named in `FEATURED_PROJECTS`.
 
 ### SEO
 

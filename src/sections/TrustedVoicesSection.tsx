@@ -106,13 +106,13 @@ export function TrustedVoicesSection() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="eyebrow">Trusted Voices</p>
+          <p className="eyebrow">In their words</p>
           <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-            Testimonials that fuel my craft
+            What the people I’ve worked with say
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Mentors, leaders, and collaborators who have experienced my commitment to quality
-            engineering, dependable delivery, and collaborative problem solving.
+            Managers, mentors and a former lecturer, on election-night backends, Flutter apps and
+            mentoring interns. I’d rather they say it than I do.
           </p>
         </motion.div>
 

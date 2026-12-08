@@ -7,7 +7,7 @@ import type { SeoMeta } from './head.ts'
 export const SITE = {
   url: 'https://dewmithmihisara.vercel.app',
   name: 'Dewmith Mihisara',
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Full-Stack & Cloud Engineer',
   locale: 'en_US',
   defaultImage: '/og-image.png',
   email: 'mihisaralokuhewage@gmail.com',
@@ -31,13 +31,14 @@ export const PERSON_LD = {
     { '@type': 'EducationalOrganization', name: 'IJSE - Institute of Software Engineering' },
   ],
   knowsAbout: [
-    'Backend engineering',
     'Full-stack development',
+    'Backend engineering',
+    'Frontend development',
     'Cloud infrastructure',
-    'APIs',
+    'Real-time systems',
+    'Load testing',
+    'Browser extensions',
     'Developer tools',
-    'TypeScript',
-    'Java',
   ],
   sameAs: [SITE.github, SITE.linkedin],
 }
@@ -47,10 +48,10 @@ export type PageKey = 'home' | 'projects' | 'about' | 'blog' | 'contact'
 const PAGES: Record<PageKey, Omit<SeoMeta, 'jsonLd'> & { heading: string }> = {
   home: {
     path: '/',
-    title: 'Dewmith Mihisara — Software Engineer',
-    heading: 'Dewmith Mihisara, Software Engineer',
+    title: 'Dewmith Mihisara — Full-Stack & Cloud Engineer',
+    heading: 'Dewmith Mihisara, Full-Stack & Cloud Engineer',
     description:
-      'Software engineer in Colombo, Sri Lanka, building reliable backends, full-stack products and scalable cloud solutions. Projects, writing and contact.',
+      'Full-stack and cloud engineer in Colombo, Sri Lanka. I build the whole thing, from browser extensions and APIs to databases, cloud and payments, and keep it running.',
     type: 'profile',
   },
   projects: {
@@ -58,14 +59,14 @@ const PAGES: Record<PageKey, Omit<SeoMeta, 'jsonLd'> & { heading: string }> = {
     title: 'Projects',
     heading: 'Projects',
     description:
-      'Selected work by Dewmith Mihisara: ResumeLog, womm, bin2, DotSpy, election coverage, telehealth and more across backend, full-stack, cloud and developer tools.',
+      'Proof across the stack: ResumeLog end to end, backend and cloud work, and developer tools like womm, bin2 and DotSpy, by Dewmith Mihisara.',
   },
   about: {
     path: '/about',
     title: 'About',
     heading: 'About Dewmith Mihisara',
     description:
-      'About Dewmith Mihisara: software engineer, studies at Wrexham University and IJSE, and testimonials from managers, mentors and colleagues.',
+      'About Dewmith Mihisara: a full-stack and cloud engineer who works across every layer, his story, education at Wrexham University and IJSE, and what managers and mentors say.',
   },
   blog: {
     path: '/blog',
@@ -79,7 +80,7 @@ const PAGES: Record<PageKey, Omit<SeoMeta, 'jsonLd'> & { heading: string }> = {
     title: 'Contact',
     heading: 'Contact Dewmith Mihisara',
     description:
-      'Get in touch with Dewmith Mihisara about roles, projects or collaboration, by email, LinkedIn, GitHub or the contact form.',
+      'Hiring, or building something? Contact Dewmith Mihisara about full-time roles or freelance projects, by email, LinkedIn, GitHub or the contact form.',
   },
 }
 
