@@ -11,7 +11,7 @@ export function Footer() {
             Dewmith<span className="text-indigo-accent">.dev</span>
           </Link>
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-            Software engineer building reliable backends and thoughtful products.
+            Full-stack & cloud engineer. I build the whole thing, and keep it running.
           </p>
         </div>
 

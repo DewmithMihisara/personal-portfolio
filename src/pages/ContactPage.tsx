@@ -9,8 +9,8 @@ export function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let’s build something together."
-        description="Have a role, a project or just a question? Send a message — I usually reply within a day or two."
+        title="Hiring, or building something?"
+        description="I’m open to full-time roles and to select freelance projects. Tell me which, and I usually reply within a day or two."
         illustration="contact.png"
       />
       <ContactSection />

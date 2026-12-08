@@ -9,8 +9,8 @@ export function ProjectsPage() {
     <>
       <PageHeader
         eyebrow="Featured Work"
-        title="A curated selection of projects."
-        description="Experience across backend systems, end-to-end product development, and scalable cloud architectures."
+        title="Proof across the stack."
+        description="Products I built end to end, backend and cloud work, and tools with a point of view. Each card says what it proves."
         illustration="projects.png"
       />
       <ProjectsSection />
